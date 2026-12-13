@@ -2,502 +2,465 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hukum Penyertaan Bukan Muslim Dalam Wakaf</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hukum Penyertaan Bukan Muslim Dalam Wakaf</title>
 
-  <!-- A-Frame dan MindAR Image Tracking -->
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
-  <style>
-    :root {
-      --sage: #536b59;
-      --sage-dark: #344b3b;
-      --sage-light: #e8eee7;
-      --ivory: #faf9f3;
-      --gold: #bd9b55;
-      --text: #354238;
-    }
+<style>
+:root {
+  --sage: #536b59;
+  --dark: #344b3b;
+  --light: #e8eee7;
+  --ivory: #faf9f3;
+  --gold: #bd9b55;
+  --text: #3d493f;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--ivory);
-      color: var(--text);
-    }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--text);
+  font-family: Georgia, serif;
+}
 
-    #start-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 28px;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, #eef2e9, transparent 55%),
-        var(--ivory);
-    }
+#start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  background: radial-gradient(circle at top, #e8eee7, var(--ivory) 65%);
+}
 
-    .ornament {
-      color: var(--gold);
-      font-size: 42px;
-      margin-bottom: 12px;
-      animation: float 3s ease-in-out infinite;
-    }
+.ornament {
+  font-size: 48px;
+  color: var(--gold);
+  animation: float 3s infinite ease-in-out;
+}
 
-    .start-title {
-      max-width: 700px;
-      color: var(--sage-dark);
-      font-size: clamp(23px, 5vw, 34px);
-      line-height: 1.35;
-      margin: 8px 0 14px;
-    }
+h1 {
+  color: var(--dark);
+  font-size: clamp(23px, 5vw, 32px);
+  line-height: 1.4;
+  max-width: 650px;
+}
 
-    .start-desc {
-      max-width: 520px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #68756a;
-    }
+.intro {
+  font: 14px/1.7 Arial, sans-serif;
+  color: #68756a;
+  max-width: 480px;
+}
 
-    button {
-      cursor: pointer;
-      border: none;
-      font-family: Arial, sans-serif;
-    }
+#start-button {
+  background: var(--sage);
+  color: white;
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin-top: 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
 
-    #start-button {
-      margin-top: 24px;
-      padding: 14px 30px;
-      border-radius: 30px;
-      background: var(--sage);
-      color: white;
-      font-size: 15px;
-      box-shadow: 0 5px 18px #536b5930;
-      transition: 0.25s;
-    }
+#status {
+  font: 12px Arial, sans-serif;
+  color: #778277;
+  margin-top: 15px;
+}
 
-    #start-button:hover {
-      background: var(--sage-dark);
-      transform: translateY(-2px);
-    }
+#ar-scene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
 
-    #status {
-      margin-top: 16px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      color: #788278;
-    }
+#ar-scene.active { display: block; }
 
-    #ar-scene {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      display: none;
-    }
+#instruction {
+  position: fixed;
+  z-index: 5;
+  top: 12px;
+  left: 5%;
+  width: 90%;
+  padding: 11px;
+  border-radius: 12px;
+  text-align: center;
+  background: #faf9f3ed;
+  color: var(--dark);
+  font: 13px/1.5 Arial, sans-serif;
+}
 
-    #ar-scene.active {
-      display: block;
-    }
+#ar-content {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 12px;
+  transform: translate(-50%, 25px);
+  width: calc(100% - 22px);
+  max-width: 540px;
+  max-height: 72vh;
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: #faf9f3f7;
+  box-shadow: 0 10px 35px #17271b40;
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s ease;
+}
 
-    #ar-instruction {
-      position: fixed;
-      z-index: 5;
-      top: 15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 420px;
-      padding: 12px 16px;
-      border: 1px solid #bd9b5570;
-      border-radius: 14px;
-      background: #faf9f3ed;
-      color: var(--sage-dark);
-      text-align: center;
-      font: 13px/1.5 Arial, sans-serif;
-    }
+#ar-content.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
 
-    #ar-content {
-      position: fixed;
-      z-index: 10;
-      left: 50%;
-      bottom: 16px;
-      transform: translate(-50%, 20px);
-      width: calc(100% - 24px);
-      max-width: 540px;
-      max-height: 70vh;
-      overflow-y: auto;
-      padding: 20px;
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      background: #faf9f3f5;
-      box-shadow: 0 12px 40px #17271b40;
-      opacity: 0;
-      visibility: hidden;
-      transition: 0.45s ease;
-    }
+.header {
+  text-align: center;
+  border-bottom: 1px solid #bd9b5570;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
 
-    #ar-content.show {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
+.header small {
+  color: var(--gold);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+}
 
-    .content-top {
-      text-align: center;
-      border-bottom: 1px solid #bd9b5570;
-      padding-bottom: 13px;
-      margin-bottom: 14px;
-    }
+.header h2 {
+  color: var(--dark);
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
 
-    .content-top .small-label {
-      font: 10px Arial, sans-serif;
-      letter-spacing: 2px;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 15px;
+}
 
-    .content-top h2 {
-      color: var(--sage-dark);
-      font-size: 20px;
-      line-height: 1.35;
-      margin: 8px 0 0;
-    }
+.tab {
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 12px;
+  background: var(--light);
+  color: var(--dark);
+  font-size: 11px;
+  cursor: pointer;
+}
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 15px;
-    }
+.tab.active {
+  background: var(--sage);
+  color: white;
+}
 
-    .tab {
-      padding: 9px 12px;
-      border-radius: 20px;
-      background: var(--sage-light);
-      color: var(--sage-dark);
-      font-size: 12px;
-    }
+#section-title {
+  color: var(--dark);
+  font-size: 18px;
+  margin: 8px 0 10px;
+}
 
-    .tab.active {
-      background: var(--sage);
-      color: white;
-    }
+#section-text {
+  font: 13px/1.75 Arial, sans-serif;
+  color: #465448;
+  white-space: normal;
+}
 
-    #section-title {
-      color: var(--sage-dark);
-      font-size: 18px;
-      margin: 8px 0;
-    }
+#section-text p { margin: 0 0 12px; }
 
-    #section-text {
-      font: 14px/1.75 Arial, sans-serif;
-      color: #4e5c51;
-      white-space: pre-line;
-    }
+#section-text .arabic {
+  direction: rtl;
+  text-align: right;
+  font-size: 20px;
+  line-height: 2;
+  padding: 13px;
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--dark);
+  margin: 12px 0;
+}
 
-    .arabic {
-      direction: rtl;
-      text-align: right;
-      font-size: 20px;
-      line-height: 2;
-      color: var(--sage-dark);
-      padding: 12px;
-      background: #e8eee7;
-      border-radius: 12px;
-      margin: 12px 0;
-    }
+#section-text .meaning {
+  font-style: italic;
+  padding-left: 10px;
+  border-left: 2px solid var(--gold);
+}
 
-    .close-note {
-      text-align: center;
-      font: 11px Arial, sans-serif;
-      color: #899187;
-      margin-top: 16px;
-    }
+#section-text a {
+  color: var(--sage);
+  font-weight: bold;
+}
 
-    .hidden {
-      display: none !important;
-    }
+.footer {
+  text-align: center;
+  color: #8b9288;
+  font: 10px Arial, sans-serif;
+  margin-top: 14px;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
+.hidden { display: none !important; }
 
-    @media (max-width: 480px) {
-      #ar-content {
-        padding: 16px;
-        max-height: 68vh;
-      }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
 
-      .tab {
-        padding: 8px 10px;
-        font-size: 11px;
-      }
-
-      .content-top h2 {
-        font-size: 17px;
-      }
-    }
-  </style>
+@media(max-width:480px) {
+  #ar-content { padding: 15px; }
+  .tab { padding: 8px 10px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Halaman permulaan -->
-  <div id="start-screen">
-    <div class="ornament">۞</div>
+<div id="start-screen">
+  <div class="ornament">۞</div>
+  <h1>Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim</h1>
+  <p class="intro">
+    Terokai perbincangan hukum wakaf melalui pengalaman
+    pembelajaran Augmented Reality (AR).
+  </p>
+  <button id="start-button">MULA PENGALAMAN AR</button>
+  <div id="status">Tekan butang dan benarkan akses kamera.</div>
+</div>
 
-    <div class="start-title">
-      Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim
-    </div>
+<div id="instruction" class="hidden">
+  Halakan kamera ke poster AR untuk melihat kandungan.
+</div>
 
-    <p class="start-desc">
-      Pengalaman pembelajaran interaktif Augmented Reality (AR).
-      Tekan butang di bawah dan halakan kamera ke arah poster penanda AR.
-    </p>
-
-    <button id="start-button">MULA PENGALAMAN AR</button>
-    <div id="status">Pastikan kamera peranti anda dibenarkan.</div>
+<div id="ar-content">
+  <div class="header">
+    <small>INTERACTIVE ISLAMIC LEARNING</small>
+    <h2>Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim</h2>
   </div>
 
-  <!-- Arahan mengimbas -->
-  <div id="ar-instruction" class="hidden">
-    Halakan kamera ke poster AR dan pastikan keseluruhan poster berada dalam bingkai.
+  <div class="tabs">
+    <button class="tab active" data-section="intro">Pengenalan</button>
+    <button class="tab" data-section="dalil">Dalil</button>
+    <button class="tab" data-section="fatwa">Fatwa</button>
+    <button class="tab" data-section="conclusion">Kesimpulan</button>
+    <button class="tab" data-section="references">Rujukan</button>
   </div>
 
-  <!-- Kandungan AR -->
-  <div id="ar-content">
-    <div class="content-top">
-      <div class="small-label">Interactive Learning • Wakaf</div>
-      <h2>Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim</h2>
-    </div>
+  <h3 id="section-title">Pengenalan</h3>
+  <div id="section-text"></div>
 
-    <div class="tabs">
-      <button class="tab active" data-section="intro">Pengenalan</button>
-      <button class="tab" data-section="issue">Persoalan Hukum</button>
-      <button class="tab" data-section="evidence">Dalil</button>
-      <button class="tab" data-section="fatwa">Fatwa</button>
-      <button class="tab" data-section="conclusion">Kesimpulan</button>
-    </div>
-
-    <h3 id="section-title">Pengenalan</h3>
-    <div id="section-text"></div>
-
-    <div class="close-note">
-      Gerakkan kamera ke poster semula jika paparan AR terhenti.
-    </div>
+  <div class="footer">
+    Gerakkan kamera ke poster semula jika paparan terhenti.
   </div>
+</div>
 
-  <!-- MindAR Scene -->
-  <a-scene
-    id="ar-scene"
-    mindar-image="
-      imageTargetSrc: ./targets.mind;
-      autoStart: false;
-      uiLoading: no;
-      uiScanning: no;
-    "
-    color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-  >
-    <a-camera
-      position="0 0 0"
-      look-controls="enabled: false"
-    ></a-camera>
+<a-scene
+  id="ar-scene"
+  mindar-image="
+    imageTargetSrc: ./targets.mind;
+    autoStart: false;
+    uiLoading: no;
+    uiScanning: no;
+  "
+  color-space="sRGB"
+  renderer="colorManagement: true"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false"
+>
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-    <!-- Target poster: targetIndex 0 -->
-    <a-entity
-      id="poster-target"
-      mindar-image-target="targetIndex: 0"
-    >
-      <!-- Hiasan animasi 3D -->
-      <a-torus
-        position="0 0 0.15"
-        radius="0.12"
-        radius-tubular="0.008"
-        color="#bd9b55"
-        animation="
-          property: rotation;
-          to: 0 0 360;
-          loop: true;
-          dur: 7000;
-          easing: linear
-        "
-      ></a-torus>
+  <a-entity id="poster-target" mindar-image-target="targetIndex: 0">
+    <a-torus
+      position="0 0 0.15"
+      radius="0.12"
+      radius-tubular="0.008"
+      color="#bd9b55"
+      animation="property: rotation; to: 0 0 360; loop: true; dur: 7000; easing: linear"
+    ></a-torus>
 
-      <a-sphere
-        position="0 0 0.18"
-        radius="0.035"
-        color="#536b59"
-        animation="
-          property: scale;
-          to: 1.4 1.4 1.4;
-          direction: alternate;
-          loop: true;
-          dur: 1000
-        "
-      ></a-sphere>
-    </a-entity>
-  </a-scene>
+    <a-sphere
+      position="0 0 0.18"
+      radius="0.035"
+      color="#536b59"
+      animation="property: scale; to: 1.4 1.4 1.4; direction: alternate; loop: true; dur: 1000"
+    ></a-sphere>
+  </a-entity>
+</a-scene>
 
-  <script>
-    const startScreen = document.getElementById("start-screen");
-    const startButton = document.getElementById("start-button");
-    const statusText = document.getElementById("status");
-    const scene = document.getElementById("ar-scene");
-    const instruction = document.getElementById("ar-instruction");
-    const arContent = document.getElementById("ar-content");
-    const target = document.getElementById("poster-target");
+<script>
+const sections = {
+  intro: {
+    title: "Pengenalan",
+    html: `
+      <p>Wakaf ialah amalan kebajikan dalam Islam dengan mengekalkan harta dan menyalurkan manfaatnya untuk tujuan yang dibenarkan oleh syarak. Wakaf berperanan membantu pembangunan masyarakat melalui kemudahan pendidikan, kesihatan dan kebajikan.</p>
 
-    const sectionTitle = document.getElementById("section-title");
-    const sectionText = document.getElementById("section-text");
-    const tabs = document.querySelectorAll(".tab");
+      <p>Isu yang dibincangkan ialah sama ada individu bukan Muslim boleh menyumbangkan harta sebagai wakaf dan sama ada manfaat wakaf boleh dinikmati oleh golongan bukan Muslim.</p>
 
-    // Kandungan pembelajaran
-    const sections = {
-      intro: {
-        title: "Pengenalan",
-        text:
-          "Wakaf merupakan amalan kebajikan dalam Islam yang bertujuan memberikan manfaat secara berterusan kepada masyarakat. Isu penyertaan bukan Muslim dalam wakaf dan penerimaan manfaat wakaf oleh mereka perlu diteliti berdasarkan prinsip syariah, tujuan wakaf serta pandangan pihak berautoriti."
-      },
+      <p>Kedua-dua persoalan ini perlu dibezakan: <b>pewakaf</b> ialah pihak yang memberikan harta, manakala <b>penerima manfaat</b> ialah pihak yang menikmati hasil atau kemudahan daripada wakaf tersebut.</p>
 
-      issue: {
-        title: "Persoalan Hukum",
-        text:
-          "Dua persoalan utama dibincangkan:\n\n" +
-          "1. Adakah individu bukan Muslim dibenarkan menyertai atau memberikan sumbangan dalam wakaf?\n\n" +
-          "2. Adakah manfaat atau hasil wakaf boleh disalurkan kepada golongan bukan Muslim?\n\n" +
-          "Penilaian perlu membezakan antara status pewakaf, tujuan wakaf dan pihak yang menerima manfaat."
-      },
+      <p>Perbincangan ini meneliti prinsip syariah dan keputusan Fatwa Negeri Perlis berkaitan penglibatan bukan Muslim dalam wakaf.</p>
+    `
+  },
 
-      evidence: {
-        title: "Dalil",
-        text:
-          "Antara prinsip yang boleh dibincangkan ialah keharusan berbuat baik dan berlaku adil kepada golongan bukan Muslim yang tidak memerangi umat Islam.\n\n" +
-          "Surah al-Mumtahanah, ayat 8:",
-        arabic:
-          "لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ أَنْ تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ",
-        translation:
-          "Maksudnya: Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang yang tidak memerangi kamu kerana agama dan tidak mengusir kamu dari kampung halaman kamu. Sesungguhnya Allah mengasihi orang yang berlaku adil."
-      },
+  dalil: {
+    title: "Dalil dan Asas Syarak",
+    html: `
+      <p><b>Surah al-Mumtahanah, ayat 8</b></p>
 
-      fatwa: {
-        title: "Rujukan Fatwa",
-        text:
-          "Perbincangan ini turut merujuk kepada keputusan dan penjelasan pihak berautoriti agama berkaitan penyertaan bukan Muslim dalam wakaf serta penyaluran manfaat wakaf kepada mereka.\n\n" +
-          "Rujukan yang digunakan dalam tugasan:\n\n" +
-          "Jabatan Mufti Negeri Perlis – Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim.\n\n" +
-          "Sila rujuk teks fatwa asal untuk melihat huraian dan ketetapan dengan tepat."
-      },
+      <div class="arabic">
+      لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ أَنْ تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ
+      </div>
 
-      conclusion: {
-        title: "Kesimpulan",
-        text:
-          "Isu penyertaan bukan Muslim dalam wakaf perlu dianalisis dengan mengambil kira prinsip syariah, tujuan wakaf dan ketetapan pihak berautoriti.\n\n" +
-          "Perbezaan antara penyertaan sebagai pewakaf dengan penerimaan manfaat wakaf juga penting supaya hukum bagi setiap keadaan dapat difahami secara tepat.\n\n" +
-          "Rujukan kepada sumber hukum dan fatwa rasmi amat penting dalam membuat kesimpulan."
-      }
-    };
+      <p class="meaning">Maksudnya: Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang yang tidak memerangi kamu kerana agama dan tidak mengusir kamu dari kampung halaman kamu. Sesungguhnya Allah mengasihi orang yang berlaku adil.</p>
 
-    // Paparkan kandungan pilihan
-    function showSection(section) {
-      const data = sections[section];
+      <p><b>Huraian:</b> Ayat ini menjadi asas umum bahawa Islam mengiktiraf perbuatan baik dan keadilan terhadap bukan Muslim yang hidup secara aman. Dalam konteks wakaf, prinsip ini menyokong usaha kebajikan yang memberikan manfaat kepada masyarakat tanpa mengira agama, selagi tidak bercanggah dengan syarak.</p>
 
-      if (!data) return;
+      <p>Ayat ini merupakan dalil umum tentang kebajikan dan hubungan kemasyarakatan, bukannya nas khusus yang menyebut hukum wakaf secara langsung.</p>
 
-      sectionTitle.textContent = data.title;
+      <p><b>Rujukan sokongan:</b> Ahmad Al Jafari (2019), yang membincangkan penglibatan bukan Muslim dalam amalan wakaf menurut perspektif syariah.</p>
+    `
+  },
 
-      let html = data.text;
+  fatwa: {
+    title: "Keputusan Fatwa Negeri Perlis",
+    html: `
+      <p><b>Keputusan Jawatankuasa Fatwa Negeri Perlis Kali Ke-80/2026, Bil. 5/80.</b></p>
 
-      if (data.arabic) {
-        html += '<div class="arabic">' + data.arabic + '</div>';
-      }
+      <p>Keputusan ini membenarkan umat Islam menerima wakaf daripada bukan Muslim bagi tujuan kebajikan umat Islam atau masyarakat awam yang merangkumi Muslim dan bukan Muslim, dengan syarat wakaf tersebut selaras dengan hukum syarak.</p>
 
-      if (data.translation) {
-        html += '<p>' + data.translation + '</p>';
-      }
+      <p><b>1. Sumber harta wakaf</b><br>
+      Jika wakaf berkaitan dengan masjid atau al-Quran, sumber harta wajib dipastikan bukan daripada aktiviti yang jelas haram.</p>
 
-      if (section === "fatwa") {
-        html +=
-          '<p><a href="https://muftiperlis.gov.my/index.php/himpunan-fatwa-negeri/1759-hukum-penyertaan-bukan-muslim-dalam-wakaf-dan-penyaluran-manfaat-wakaf-kepada-bukan-muslim" target="_blank" rel="noopener" style="color:#536b59;font-weight:bold;">Baca rujukan fatwa rasmi</a></p>';
-      }
+      <p><b>2. Tujuan wakaf</b><br>
+      Bagi wakaf yang memberikan kebaikan kepada masyarakat, perlu dipastikan bahawa wakaf tersebut tidak menggalakkan atau membawa kepada perkara yang bercanggah dengan syarak.</p>
 
-      sectionText.innerHTML = html;
+      <p><b>3. Penggunaan istilah wakaf</b><br>
+      Penggunaan istilah wakaf yang difahami sebagai berkaitan dengan Islam hendaklah mendapat kelulusan pihak ulil amri.</p>
 
-      tabs.forEach(tab => {
-        tab.classList.toggle(
-          "active",
-          tab.dataset.section === section
-        );
-      });
+      <p><b>Huraian:</b> Keputusan ini menunjukkan bahawa penerimaan wakaf bukan Muslim bukan hanya dinilai berdasarkan agama pewakaf. Sumber harta, tujuan wakaf dan kesan penggunaannya turut perlu diteliti.</p>
+
+      <p>Manfaat wakaf pula boleh diberikan kepada masyarakat umum termasuk bukan Muslim, tertakluk kepada syarat yang ditetapkan dalam keputusan tersebut.</p>
+
+      <p><a href="https://muftiperlis.gov.my/index.php/himpunan-fatwa-negeri/1759-hukum-penyertaan-bukan-muslim-dalam-wakaf-dan-penyaluran-manfaat-wakaf-kepada-bukan-muslim" target="_blank" rel="noopener">Baca keputusan fatwa rasmi Perlis ↗</a></p>
+    `
+  },
+
+  conclusion: {
+    title: "Kesimpulan",
+    html: `
+      <p>Secara keseluruhannya, penyertaan bukan Muslim dalam amalan wakaf dan penyaluran manfaat wakaf kepada mereka boleh diterima berdasarkan prinsip kebajikan dan keadilan dalam Islam, dengan syarat pelaksanaannya mematuhi hukum syarak.</p>
+
+      <p>Keputusan Fatwa Negeri Perlis menjelaskan bahawa wakaf daripada bukan Muslim boleh diterima untuk kebajikan umat Islam atau masyarakat umum. Namun, sumber harta, tujuan dan penggunaan wakaf perlu dipastikan tidak bercanggah dengan syarak.</p>
+
+      <p>Oleh itu, wakaf berpotensi menjadi instrumen kebajikan yang menyumbang kepada kesejahteraan masyarakat tanpa mengira agama. Pihak pengurusan wakaf bertanggungjawab memastikan setiap penerimaan dan penyaluran manfaat dilaksanakan secara amanah serta mematuhi ketetapan pihak berautoriti.</p>
+    `
+  },
+
+  references: {
+    title: "Rujukan",
+    html: `
+      <p><b>1. Al-Quran al-Karim.</b><br>
+      Surah al-Mumtahanah, ayat 8.</p>
+
+      <p><b>2. Ahmad Al Jafari, S. M. A. T. (2019).</b><br>
+      Penglibatan Golongan Bukan Islam dalam Amalan Wakaf Demi Pembangunan Negara, Menurut Perspektif Syariah. <i>Journal of Fatwa Management and Research, 16</i>(2), 53–69.</p>
+
+      <p><a href="https://doi.org/10.33102/jfatwa.vol16no2.5" target="_blank" rel="noopener">Baca artikel jurnal USIM ↗</a></p>
+
+      <p><b>3. Jawatankuasa Fatwa Negeri Perlis (2026).</b><br>
+      Hukum Penyertaan Bukan Muslim Dalam Wakaf Dan Penyaluran Manfaat Wakaf Kepada Bukan Muslim. Keputusan Kali Ke-80/2026, Bil. 5/80.</p>
+
+      <p><a href="https://muftiperlis.gov.my/index.php/himpunan-fatwa-negeri/1759-hukum-penyertaan-bukan-muslim-dalam-wakaf-dan-penyaluran-manfaat-wakaf-kepada-bukan-muslim" target="_blank" rel="noopener">Baca fatwa rasmi ↗</a></p>
+
+      <p><b>4. Yayasan Waqaf Malaysia.</b><br>
+      Soalan Lazim Wakaf.</p>
+
+      <p><a href="https://www.ywm.gov.my/" target="_blank" rel="noopener">Portal rasmi YWM ↗</a></p>
+    `
+  }
+};
+
+const startScreen = document.getElementById("start-screen");
+const startButton = document.getElementById("start-button");
+const statusText = document.getElementById("status");
+const scene = document.getElementById("ar-scene");
+const instruction = document.getElementById("instruction");
+const content = document.getElementById("ar-content");
+const target = document.getElementById("poster-target");
+const title = document.getElementById("section-title");
+const text = document.getElementById("section-text");
+const tabs = document.querySelectorAll(".tab");
+
+function showSection(name) {
+  const section = sections[name];
+  if (!section) return;
+
+  title.textContent = section.title;
+  text.innerHTML = section.html;
+
+  tabs.forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.section === name);
+  });
+}
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    showSection(tab.dataset.section);
+  });
+});
+
+showSection("intro");
+
+startButton.addEventListener("click", async () => {
+  startButton.disabled = true;
+  statusText.textContent = "Memulakan kamera...";
+
+  scene.classList.add("active");
+
+  try {
+    const arSystem = scene.systems["mindar-image-system"];
+
+    if (!arSystem) {
+      throw new Error("MindAR tidak berjaya dimuatkan.");
     }
 
-    // Klik tab interaktif
-    tabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        showSection(tab.dataset.section);
-      });
-    });
+    await arSystem.start();
 
-    // Paparan awal
-    showSection("intro");
+    startScreen.classList.add("hidden");
+    instruction.classList.remove("hidden");
+    instruction.textContent = "Halakan kamera ke poster AR untuk mengesan imej.";
 
-    // Mula kamera dan AR
-    startButton.addEventListener("click", async () => {
-      startButton.disabled = true;
-      statusText.textContent = "Sedang memulakan kamera...";
+  } catch (error) {
+    console.error(error);
+    statusText.textContent =
+      "Kamera gagal dimulakan. Semak kebenaran kamera dan sambungan internet.";
+    startButton.disabled = false;
+    scene.classList.remove("active");
+  }
+});
 
-      scene.classList.add("active");
+target.addEventListener("targetFound", () => {
+  content.classList.add("show");
+  instruction.textContent = "Poster berjaya dikesan! Pilih bahagian untuk membaca.";
+});
 
-      try {
-        const arSystem = scene.systems["mindar-image-system"];
-
-        if (!arSystem) {
-          throw new Error("Sistem MindAR tidak berjaya dimuatkan.");
-        }
-
-        await arSystem.start();
-
-        startScreen.classList.add("hidden");
-        instruction.classList.remove("hidden");
-        statusText.textContent = "Kamera telah dimulakan.";
-
-      } catch (error) {
-        console.error(error);
-        statusText.textContent =
-          "Kamera gagal dimulakan. Semak kebenaran kamera dan cuba lagi.";
-
-        startButton.disabled = false;
-        scene.classList.remove("active");
-      }
-    });
-
-    // Apabila poster berjaya dikesan
-    target.addEventListener("targetFound", () => {
-      arContent.classList.add("show");
-      instruction.textContent = "Poster berjaya dikesan! Pilih bahagian untuk membaca.";
-    });
-
-    // Apabila poster tidak lagi dikesan
-    target.addEventListener("targetLost", () => {
-      arContent.classList.remove("show");
-      instruction.textContent =
-        "Halakan kamera ke poster AR dan pastikan keseluruhan poster berada dalam bingkai.";
-    });
-  </script>
+target.addEventListener("targetLost", () => {
+  content.classList.remove("show");
+  instruction.textContent = "Halakan kamera ke poster AR semula.";
+});
+</script>
 
 </body>
 </html>
